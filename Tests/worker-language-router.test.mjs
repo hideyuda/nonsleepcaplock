@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
+  SECURITY_HEADERS,
   handleRequest,
   localeFromAcceptLanguage,
   normalizeLocale,
@@ -212,4 +213,41 @@ test("localized paths and non-navigation methods pass through", async () => {
   );
   assert.equal(postResponse.status, 200);
   assert.equal(postOrigin.requests.length, 1);
+});
+
+test("every response carries the security headers", async () => {
+  const cases = [
+    ["root passthrough", new Request("https://nonsleepcaplock.sakuraai.co/")],
+    ["localized passthrough", new Request("https://nonsleepcaplock.sakuraai.co/ja/")],
+    ["asset passthrough", new Request("https://nonsleepcaplock.sakuraai.co/styles.css")],
+    ["language redirect", new Request("https://nonsleepcaplock.sakuraai.co/?lang=ja")],
+    ["legacy redirect", new Request("https://nonsleepcaplock.sakuraai.co/en/")],
+    [
+      "accept-language redirect",
+      new Request("https://nonsleepcaplock.sakuraai.co/", {
+        headers: { "Accept-Language": "ja" }
+      })
+    ],
+    [
+      "non-navigation method",
+      new Request("https://nonsleepcaplock.sakuraai.co/", { method: "POST", body: "x" })
+    ]
+  ];
+
+  for (const [label, request] of cases) {
+    const response = await handleRequest(request, originRecorder().fetch);
+
+    for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
+      assert.equal(response.headers.get(name), value, `${label} is missing ${name}`);
+    }
+  }
+});
+
+test("the content security policy denies by default and forbids framing", () => {
+  const policy = SECURITY_HEADERS["Content-Security-Policy"];
+
+  assert.match(policy, /(^|; )default-src 'none'/);
+  assert.match(policy, /(^|; )frame-ancestors 'none'/);
+  assert.match(policy, /(^|; )base-uri 'none'/);
+  assert.doesNotMatch(policy, /unsafe-inline|unsafe-eval|\*/);
 });

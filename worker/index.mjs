@@ -9,6 +9,36 @@ const LOCALES = {
   ko: { path: "/ko/" }
 };
 
+// The site loads only same-origin CSS and images and runs no executable script,
+// so it can afford a deny-by-default policy. JSON-LD blocks are data, not script,
+// and are unaffected by script-src.
+export const SECURITY_HEADERS = {
+  "Content-Security-Policy":
+    "default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "X-Frame-Options": "DENY",
+  "Strict-Transport-Security": "max-age=31536000"
+};
+
+function applySecurityHeaders(headers) {
+  for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
+    headers.set(name, value);
+  }
+  return headers;
+}
+
+async function withSecurityHeaders(responsePromise) {
+  const response = await responsePromise;
+  const headers = applySecurityHeaders(new Headers(response.headers));
+
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers
+  });
+}
+
 export function normalizeLocale(value) {
   if (!value) return null;
 
@@ -101,10 +131,10 @@ function redirectToLocale(sourceUrl, locale, rememberChoice = false) {
   destination.pathname = LOCALES[locale].path;
   destination.searchParams.delete(LANGUAGE_QUERY);
 
-  const headers = new Headers({
+  const headers = applySecurityHeaders(new Headers({
     "Cache-Control": "private, no-store",
     Location: destination.toString()
-  });
+  }));
   addLanguageVary(headers);
   if (rememberChoice) headers.set("Set-Cookie", languageCookie(locale));
 
@@ -118,19 +148,21 @@ function redirectLegacyEnglishPath(sourceUrl) {
   const destination = new URL(sourceUrl);
   destination.pathname = "/";
 
+  const headers = applySecurityHeaders(new Headers({
+    "Cache-Control": "private, no-store",
+    Location: destination.toString(),
+    "Set-Cookie": languageCookie("en")
+  }));
+
   return new Response(null, {
     status: 301,
-    headers: {
-      "Cache-Control": "private, no-store",
-      Location: destination.toString(),
-      "Set-Cookie": languageCookie("en")
-    }
+    headers
   });
 }
 
 async function fetchRootWithVary(request, fetchOrigin) {
   const response = await fetchOrigin(request);
-  const headers = new Headers(response.headers);
+  const headers = applySecurityHeaders(new Headers(response.headers));
   addLanguageVary(headers);
 
   return new Response(response.body, {
@@ -142,7 +174,7 @@ async function fetchRootWithVary(request, fetchOrigin) {
 
 export async function handleRequest(request, fetchOrigin = fetch) {
   if (request.method !== "GET" && request.method !== "HEAD") {
-    return fetchOrigin(request);
+    return withSecurityHeaders(fetchOrigin(request));
   }
 
   const url = new URL(request.url);
@@ -157,7 +189,7 @@ export async function handleRequest(request, fetchOrigin = fetch) {
   }
 
   if (url.pathname !== "/") {
-    return fetchOrigin(request);
+    return withSecurityHeaders(fetchOrigin(request));
   }
 
   const cookieLocale = normalizeLocale(
