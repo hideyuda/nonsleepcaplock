@@ -314,7 +314,7 @@ final class DisclosureButton: NSView {
     }
 }
 
-/// A keycap-style recorder for Capsomnia's persisted global shortcut.
+/// A keycap-style recorder for NonSleepCapLock's persisted global shortcut.
 final class ShortcutRecorderButton: NSView {
     private var placeholderTitle: String
     private var recordingTitle: String

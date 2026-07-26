@@ -3,24 +3,24 @@
 import PackageDescription
 
 let package = Package(
-    name: "Capsomnia",
+    name: "NonSleepCapLock",
     platforms: [
         .macOS(.v14)
     ],
     products: [
-        .executable(name: "Capsomnia", targets: ["Capsomnia"]),
-        .executable(name: "capsomnia-pmset", targets: ["CapsomniaPmsetHelper"])
+        .executable(name: "NonSleepCapLock", targets: ["NonSleepCapLock"]),
+        .executable(name: "nonsleepcaplock-pmset", targets: ["NonSleepCapLockPmsetHelper"])
     ],
     targets: [
         .executableTarget(
-            name: "Capsomnia"
+            name: "NonSleepCapLock"
         ),
         .executableTarget(
-            name: "CapsomniaPmsetHelper"
+            name: "NonSleepCapLockPmsetHelper"
         ),
         .testTarget(
-            name: "CapsomniaTests",
-            dependencies: ["Capsomnia"]
+            name: "NonSleepCapLockTests",
+            dependencies: ["NonSleepCapLock"]
         )
     ],
     swiftLanguageModes: [.v5]

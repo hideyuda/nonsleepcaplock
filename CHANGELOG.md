@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Capsomnia will be documented in this file.
+All notable changes to NonSleepCapLock will be documented in this file.
 
 ## Unreleased
 
@@ -11,7 +11,7 @@ All notable changes to Capsomnia will be documented in this file.
 
 ## 2.0.1 - 2026-07-24
 
-- Cancel shortcut recording when Settings closes so reopening Capsomnia cannot preserve a stale “Press keys…” state or leave the saved global shortcut suspended.
+- Cancel shortcut recording when Settings closes so reopening NonSleepCapLock cannot preserve a stale “Press keys…” state or leave the saved global shortcut suspended.
 - Add an explicit localized Clear button while editing an assigned shortcut, with language-independent padding that matches the adjacent Esc action.
 - Keep Delete and Forward Delete as keyboard alternatives for clearing an assigned shortcut.
 
@@ -20,12 +20,12 @@ All notable changes to Capsomnia will be documented in this file.
 - Add reliable Caps Lock toggling from the menu bar by using the real IOHID modifier-lock state as the single source of truth for the physical LED, menu bar status, and sleep prevention.
 - Add a persistent global toggle shortcut with conflict handling, support for Command, Option, or Control combinations, and Shift with F1–F20.
 - Redesign Settings with a focused main page and a larger Advanced Settings page that keeps every preference in one window.
-- Clarify Capsomnia-on behavior across all four app languages and add a high-resolution shortcut-settings preview to every localized landing page.
+- Clarify NonSleepCapLock-on behavior across all four app languages and add a high-resolution shortcut-settings preview to every localized landing page.
 - Remove redundant security explanation cards from the landing page while retaining the helper restrictions and heat and battery guidance.
 
 ## 1.1.0 - 2026-07-19
 
-- Add the optional "Prevent all-caps typing" setting. When enabled, the Caps Lock indicator continues to control Capsomnia while normal typing is no longer locked to uppercase. Shift and other modifiers continue to work normally.
+- Add the optional "Prevent all-caps typing" setting. When enabled, the Caps Lock indicator continues to control NonSleepCapLock while normal typing is no longer locked to uppercase. Shift and other modifiers continue to work normally.
 - Add the setting and its Accessibility explanation in English, Japanese, Simplified Chinese, and Korean.
 - Simplify initial setup to the menu bar icon, the optional typing setting, and language while keeping display sleep on lid close and launch at login enabled by default and editable later.
 - Keep menu bar visibility independent from the typing setting while continuing to show a temporary red indicator for errors.
@@ -36,24 +36,24 @@ All notable changes to Capsomnia will be documented in this file.
 
 - Add Simplified Chinese and Korean localizations to the macOS app, README, and website.
 - Replace the app's segmented language control with a compact pop-up menu for English, Japanese, Simplified Chinese, and Korean.
-- Move the official website to `capsomnia.com`, add localized routes, and route first visits by browser language through Cloudflare Workers while preserving redirects from the previous GitHub Pages URL.
+- Move the official website to `nonsleepcaplock.sakuraai.co`, add localized routes, and route first visits by browser language through Cloudflare Workers while preserving redirects from the previous GitHub Pages URL.
 - Refine the README and landing-page download buttons, language navigation, localized metadata, and support links.
 
 ## 1.0.2 - 2026-07-16
 
-- Keep external displays active in clamshell mode by skipping forced display sleep whenever an online external display is connected. If the display state cannot be determined, Capsomnia now fails safely without requesting display sleep.
+- Keep external displays active in clamshell mode by skipping forced display sleep whenever an online external display is connected. If the display state cannot be determined, NonSleepCapLock now fails safely without requesting display sleep.
 - Add a GitHub Sponsors funding link for users who want to support ongoing development.
 
 ## 1.0.1 - 2026-07-15
 
-- Associate the installed LaunchAgent with the Capsomnia app bundle so new background-item registrations can show the app name and icon instead of falling back to the Developer ID name. Existing macOS registrations may retain their cached label.
+- Associate the installed LaunchAgent with the NonSleepCapLock app bundle so new background-item registrations can show the app name and icon instead of falling back to the Developer ID name. Existing macOS registrations may retain their cached label.
 - Add concise usage and safety guidance covering heat, battery drain, normal sleep restoration, critical jobs, backups, and the software warranty boundary.
 - Keep the canonical landing page Japanese for search indexing and move the no-network, no-telemetry, no-account privacy promise closer to the product introduction.
 - Remove unused app and site code and consolidate duplicated internal implementations without intentionally changing behavior.
 
 ## 1.0.0 - 2026-07-12
 
-First stable release of Capsomnia.
+First stable release of NonSleepCapLock.
 
 - Toggle system sleep prevention with Caps Lock while keeping normal sleep behavior one switch away.
 - Keep local work running with the MacBook lid closed, with optional display sleep.

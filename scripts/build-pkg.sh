@@ -1,16 +1,17 @@
 #!/bin/zsh
 set -euo pipefail
 
-APP_NAME="Capsomnia"
-LABEL="com.github.fuji-mak.capsomnia"
+APP_NAME="NonSleepCapLock"
+LABEL="com.github.hideyuda.nonsleepcaplock"
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 DIST_DIR="${1:-$ROOT_DIR/dist}"
-APP_SIGN_ID="${APP_SIGN_ID:-Developer ID Application: Taketo Fujimaki (ZJZ8627852)}"
-PKG_SIGN_ID="${PKG_SIGN_ID:-Developer ID Installer: Taketo Fujimaki (ZJZ8627852)}"
+# Override with your own Developer ID, or set SKIP_SIGNING=true for local builds.
+APP_SIGN_ID="${APP_SIGN_ID:-Developer ID Application: hideyuda (TEAMID)}"
+PKG_SIGN_ID="${PKG_SIGN_ID:-Developer ID Installer: hideyuda (TEAMID)}"
 SKIP_SIGNING="${SKIP_SIGNING:-false}"
-HELPER_PATH="/Library/PrivilegedHelperTools/capsomnia-pmset"
-LEGACY_HELPER_PATH="/usr/local/sbin/capsomnia-pmset"
-SUDOERS_PATH="/etc/sudoers.d/capsomnia"
+HELPER_PATH="/Library/PrivilegedHelperTools/nonsleepcaplock-pmset"
+LEGACY_HELPER_PATH="/usr/local/sbin/nonsleepcaplock-pmset"
+SUDOERS_PATH="/etc/sudoers.d/nonsleepcaplock"
 export COPYFILE_DISABLE=true
 PKGBUILD_FILTERS=(
   --filter '(^|/)\.DS_Store$'
@@ -43,8 +44,8 @@ trap cleanup EXIT
 
 BUILT_APP="$("$ROOT_DIR/scripts/build-app.sh" "$WORK_DIR/$APP_NAME.app")"
 /usr/bin/install -m 0755 \
-  "$ROOT_DIR/.build/release/capsomnia-pmset" \
-  "$PAYLOAD_ROOT/Library/PrivilegedHelperTools/capsomnia-pmset"
+  "$ROOT_DIR/.build/release/nonsleepcaplock-pmset" \
+  "$PAYLOAD_ROOT/Library/PrivilegedHelperTools/nonsleepcaplock-pmset"
 if [[ "$SKIP_SIGNING" != "true" ]]; then
   /usr/bin/codesign --force --options runtime --timestamp --sign "$APP_SIGN_ID" "$BUILT_APP"
   /usr/bin/codesign --verify --deep --strict --verbose=2 "$BUILT_APP"
@@ -53,12 +54,12 @@ if [[ "$SKIP_SIGNING" != "true" ]]; then
     --options runtime \
     --timestamp \
     --sign "$APP_SIGN_ID" \
-    "$PAYLOAD_ROOT/Library/PrivilegedHelperTools/capsomnia-pmset"
+    "$PAYLOAD_ROOT/Library/PrivilegedHelperTools/nonsleepcaplock-pmset"
   /usr/bin/codesign \
     --verify \
     --strict \
     --verbose=2 \
-    "$PAYLOAD_ROOT/Library/PrivilegedHelperTools/capsomnia-pmset"
+    "$PAYLOAD_ROOT/Library/PrivilegedHelperTools/nonsleepcaplock-pmset"
 fi
 
 /usr/bin/ditto "$BUILT_APP" "$PAYLOAD_ROOT/Applications/$APP_NAME.app"
@@ -101,11 +102,11 @@ EOF
 #!/bin/zsh
 set -euo pipefail
 
-APP_NAME="Capsomnia"
-LABEL="com.github.fuji-mak.capsomnia"
-HELPER_PATH="/Library/PrivilegedHelperTools/capsomnia-pmset"
-LEGACY_HELPER_PATH="/usr/local/sbin/capsomnia-pmset"
-SUDOERS_PATH="/etc/sudoers.d/capsomnia"
+APP_NAME="NonSleepCapLock"
+LABEL="com.github.hideyuda.nonsleepcaplock"
+HELPER_PATH="/Library/PrivilegedHelperTools/nonsleepcaplock-pmset"
+LEGACY_HELPER_PATH="/usr/local/sbin/nonsleepcaplock-pmset"
+SUDOERS_PATH="/etc/sudoers.d/nonsleepcaplock"
 SYSTEM_LAUNCH_AGENT="/Library/LaunchAgents/$LABEL.plist"
 
 console_user="$(/usr/bin/stat -f "%Su" /dev/console 2>/dev/null || true)"
@@ -114,7 +115,7 @@ if [[ -z "$console_user" || "$console_user" == "root" || "$console_user" == "_mb
 fi
 
 if [[ -z "$console_user" || "$console_user" == "root" || "$console_user" == *[!A-Za-z0-9._-]* ]]; then
-  echo "Capsomnia installer could not determine the target user for sudoers." >&2
+  echo "NonSleepCapLock installer could not determine the target user for sudoers." >&2
   exit 1
 fi
 
@@ -138,7 +139,7 @@ cleanup() {
 trap cleanup EXIT
 
 cat > "$sudoers_tmp" <<SUDOERS
-# Allow Capsomnia to toggle only its fixed pmset helper.
+# Allow NonSleepCapLock to toggle only its fixed pmset helper.
 $console_user ALL=(root) NOPASSWD: $HELPER_PATH on, $HELPER_PATH off, $HELPER_PATH display-sleep
 SUDOERS
 

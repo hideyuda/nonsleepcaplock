@@ -1,14 +1,14 @@
 import AppKit
 import Foundation
 
-let appName = "Capsomnia"
-let appLabel = "com.github.fuji-mak.capsomnia"
-let helperPath = "/Library/PrivilegedHelperTools/capsomnia-pmset"
+let appName = "NonSleepCapLock"
+let appLabel = "com.github.hideyuda.nonsleepcaplock"
+let helperPath = "/Library/PrivilegedHelperTools/nonsleepcaplock-pmset"
 let displaySleepHelperMode = "display-sleep"
 let logDirectoryURL = FileManager.default.homeDirectoryForCurrentUser
-    .appendingPathComponent("Library/Logs/Capsomnia")
+    .appendingPathComponent("Library/Logs/NonSleepCapLock")
 let logPath = logDirectoryURL
-    .appendingPathComponent("capsomnia.log")
+    .appendingPathComponent("nonsleepcaplock.log")
     .path
 let openSettingsNotificationName = Notification.Name("\(appLabel).openSettings")
 
@@ -98,7 +98,7 @@ struct AppStrings {
     let shortcutRecorderRecording: String
     let shortcutRecorderAction: String
     let shortcutRegistrationFailed: String
-    let openCapsomnia: String
+    let openNonSleepCapLock: String
     let quit: String
     let settingsTitle: String
     let initialSettingsNote: String
@@ -125,7 +125,7 @@ struct AppStrings {
         case .english:
             AppStrings(
                 dedicatedCapsLockMode: "Prevent all-caps typing",
-                dedicatedCapsLockModeDesc: "When Capsomnia is on, Caps Lock no longer forces uppercase input. Shift still types uppercase letters. Requires Accessibility permission.",
+                dedicatedCapsLockModeDesc: "When NonSleepCapLock is on, Caps Lock no longer forces uppercase input. Shift still types uppercase letters. Requires Accessibility permission.",
                 toggleCapsLock: "Toggle Caps Lock",
                 showMenuBarIcon: "Show menu bar icon",
                 showMenuBarIconDesc: "Display the LED status dot in the menu bar.",
@@ -133,20 +133,20 @@ struct AppStrings {
                 advancedSettings: "Advanced Settings",
                 systemBehavior: "System Behavior",
                 openAtLogin: "Open at login",
-                openAtLoginDesc: "Launch Capsomnia automatically after you sign in.",
+                openAtLoginDesc: "Launch NonSleepCapLock automatically after you sign in.",
                 displaySleepOnLidClose: "Turn display off when lid closes",
-                displaySleepOnLidCloseDesc: "When Capsomnia is on, let the display sleep after closing the lid only if no external display is connected.",
+                displaySleepOnLidCloseDesc: "When NonSleepCapLock is on, let the display sleep after closing the lid only if no external display is connected.",
                 keyboardShortcut: "Toggle shortcut",
-                keyboardShortcutDesc: "If you’ve assigned Caps Lock to another key, you can use a shortcut to turn Capsomnia on and off. While Capsomnia is on, the green Caps Lock light stays lit.",
+                keyboardShortcutDesc: "If you’ve assigned Caps Lock to another key, you can use a shortcut to turn NonSleepCapLock on and off. While NonSleepCapLock is on, the green Caps Lock light stays lit.",
                 shortcutRecorderPlaceholder: "Not Set",
                 shortcutRecorderRecording: "Press keys…",
                 shortcutRecorderAction: "Record",
                 shortcutRegistrationFailed: "That shortcut is unavailable",
-                openCapsomnia: "Open Capsomnia",
+                openNonSleepCapLock: "Open NonSleepCapLock",
                 quit: "Quit",
                 settingsTitle: "Settings",
-                initialSettingsNote: "Accessibility permission is required only when “Prevent all-caps typing” is enabled. macOS may display a background item named “Taketo Fujimaki”.",
-                welcomeTitle: "Welcome to Capsomnia",
+                initialSettingsNote: "Accessibility permission is required only when “Prevent all-caps typing” is enabled. macOS may display a background item named “hideyuda”.",
+                welcomeTitle: "Welcome to NonSleepCapLock",
                 explainerOnTitle: "Caps Lock on",
                 explainerOnDesc: "System sleep is disabled — work keeps running, lid open or closed.",
                 explainerOffTitle: "Caps Lock off",
@@ -157,13 +157,13 @@ struct AppStrings {
                 getStarted: "Get started",
                 tooltipOn: "Caps Lock ON: processes stay awake",
                 tooltipOff: "Caps Lock OFF: normal sleep",
-                tooltipError: "Capsomnia could not update the sleep setting — retrying",
+                tooltipError: "NonSleepCapLock could not update the sleep setting — retrying",
                 tooltipDedicatedPermission: "“Prevent all-caps typing” requires Accessibility permission — sleep prevention is off"
             )
         case .korean:
             AppStrings(
                 dedicatedCapsLockMode: "대문자 고정 방지",
-                dedicatedCapsLockModeDesc: "Capsomnia가 켜져 있을 때 입력이 대문자로 고정되지 않도록 합니다. Shift를 누른 대문자 입력은 그대로 사용할 수 있습니다. 손쉬운 사용 권한이 필요합니다.",
+                dedicatedCapsLockModeDesc: "NonSleepCapLock가 켜져 있을 때 입력이 대문자로 고정되지 않도록 합니다. Shift를 누른 대문자 입력은 그대로 사용할 수 있습니다. 손쉬운 사용 권한이 필요합니다.",
                 toggleCapsLock: "Caps Lock 전환",
                 showMenuBarIcon: "메뉴 막대에 표시",
                 showMenuBarIconDesc: "메뉴 막대에 LED 상태 표시를 보여 줍니다.",
@@ -171,20 +171,20 @@ struct AppStrings {
                 advancedSettings: "고급 설정",
                 systemBehavior: "시스템 동작",
                 openAtLogin: "로그인할 때 열기",
-                openAtLoginDesc: "로그인하면 Capsomnia를 자동으로 실행합니다.",
+                openAtLoginDesc: "로그인하면 NonSleepCapLock를 자동으로 실행합니다.",
                 displaySleepOnLidClose: "덮개를 닫을 때 화면 끄기",
-                displaySleepOnLidCloseDesc: "Capsomnia가 켜진 상태에서 덮개를 닫으면 외부 디스플레이가 연결되지 않은 경우에만 화면을 끕니다.",
+                displaySleepOnLidCloseDesc: "NonSleepCapLock가 켜진 상태에서 덮개를 닫으면 외부 디스플레이가 연결되지 않은 경우에만 화면을 끕니다.",
                 keyboardShortcut: "전환 단축키",
-                keyboardShortcutDesc: "Caps Lock을 다른 키에 할당한 경우에도 원하는 단축키로 Capsomnia를 켜거나 끌 수 있습니다. Capsomnia가 켜져 있는 동안에는 초록색 Caps Lock 표시등이 켜집니다.",
+                keyboardShortcutDesc: "Caps Lock을 다른 키에 할당한 경우에도 원하는 단축키로 NonSleepCapLock를 켜거나 끌 수 있습니다. NonSleepCapLock가 켜져 있는 동안에는 초록색 Caps Lock 표시등이 켜집니다.",
                 shortcutRecorderPlaceholder: "미설정",
                 shortcutRecorderRecording: "입력 대기…",
                 shortcutRecorderAction: "입력",
                 shortcutRegistrationFailed: "사용할 수 없는 단축키입니다",
-                openCapsomnia: "Capsomnia 열기",
+                openNonSleepCapLock: "NonSleepCapLock 열기",
                 quit: "종료",
                 settingsTitle: "설정",
-                initialSettingsNote: "‘대문자 고정 방지’를 활성화하는 경우에만 손쉬운 사용 권한이 필요합니다. macOS에 ‘Taketo Fujimaki’ 백그라운드 항목이 표시될 수 있습니다.",
-                welcomeTitle: "Capsomnia 시작하기",
+                initialSettingsNote: "‘대문자 고정 방지’를 활성화하는 경우에만 손쉬운 사용 권한이 필요합니다. macOS에 ‘hideyuda’ 백그라운드 항목이 표시될 수 있습니다.",
+                welcomeTitle: "NonSleepCapLock 시작하기",
                 explainerOnTitle: "Caps Lock 켜기",
                 explainerOnDesc: "시스템 잠자기를 막습니다. 덮개를 닫아도 작업은 계속됩니다.",
                 explainerOffTitle: "Caps Lock 끄기",
@@ -201,7 +201,7 @@ struct AppStrings {
         case .japanese:
             AppStrings(
                 dedicatedCapsLockMode: "大文字固定を防ぐ",
-                dedicatedCapsLockModeDesc: "Capsomniaがオンのときに、入力が大文字になるのを無効化します。Shiftでの大文字入力は維持します。アクセシビリティ権限が必要です。",
+                dedicatedCapsLockModeDesc: "NonSleepCapLockがオンのときに、入力が大文字になるのを無効化します。Shiftでの大文字入力は維持します。アクセシビリティ権限が必要です。",
                 toggleCapsLock: "Caps Lockを切り替え",
                 showMenuBarIcon: "メニューバーに表示",
                 showMenuBarIconDesc: "メニューバーにLEDステータスを表示します。",
@@ -209,20 +209,20 @@ struct AppStrings {
                 advancedSettings: "詳細設定",
                 systemBehavior: "システム動作",
                 openAtLogin: "ログイン時に起動",
-                openAtLoginDesc: "サインイン後にCapsomniaを自動で起動します。",
+                openAtLoginDesc: "サインイン後にNonSleepCapLockを自動で起動します。",
                 displaySleepOnLidClose: "蓋を閉じたら画面をオフ",
-                displaySleepOnLidCloseDesc: "Capsomnia ON中は、外部ディスプレイが接続されていない場合のみ、蓋を閉じたら画面を暗くします。",
+                displaySleepOnLidCloseDesc: "NonSleepCapLock ON中は、外部ディスプレイが接続されていない場合のみ、蓋を閉じたら画面を暗くします。",
                 keyboardShortcut: "切り替えショートカット",
-                keyboardShortcutDesc: "Caps Lockを別のキーに割り当てている場合でも、お好みのショートカットでCapsomniaをオン／オフできます。Capsomniaがオンの間は、Caps Lockの緑のライトが点灯します。",
+                keyboardShortcutDesc: "Caps Lockを別のキーに割り当てている場合でも、お好みのショートカットでNonSleepCapLockをオン／オフできます。NonSleepCapLockがオンの間は、Caps Lockの緑のライトが点灯します。",
                 shortcutRecorderPlaceholder: "未設定",
                 shortcutRecorderRecording: "入力待ち…",
                 shortcutRecorderAction: "入力する",
                 shortcutRegistrationFailed: "そのショートカットは使用できません",
-                openCapsomnia: "Capsomniaを開く",
+                openNonSleepCapLock: "NonSleepCapLockを開く",
                 quit: "終了",
                 settingsTitle: "設定",
-                initialSettingsNote: "「大文字固定を防ぐ」を有効にする場合のみ、アクセシビリティ権限が必要です。macOSに「Taketo Fujimakiのバックグラウンド項目」と表示される場合があります。",
-                welcomeTitle: "Capsomniaへようこそ",
+                initialSettingsNote: "「大文字固定を防ぐ」を有効にする場合のみ、アクセシビリティ権限が必要です。macOSに「hideyudaのバックグラウンド項目」と表示される場合があります。",
+                welcomeTitle: "NonSleepCapLockへようこそ",
                 explainerOnTitle: "Caps Lock ON",
                 explainerOnDesc: "システムスリープを無効化。蓋を閉じても作業が走り続けます。",
                 explainerOffTitle: "Caps Lock OFF",
@@ -239,7 +239,7 @@ struct AppStrings {
         case .simplifiedChinese:
             AppStrings(
                 dedicatedCapsLockMode: "防止输入锁定为大写",
-                dedicatedCapsLockModeDesc: "Capsomnia 开启时，防止输入被锁定为大写。仍可按住 Shift 输入大写字母。需要辅助功能权限。",
+                dedicatedCapsLockModeDesc: "NonSleepCapLock 开启时，防止输入被锁定为大写。仍可按住 Shift 输入大写字母。需要辅助功能权限。",
                 toggleCapsLock: "切换 Caps Lock",
                 showMenuBarIcon: "显示菜单栏图标",
                 showMenuBarIconDesc: "在菜单栏中显示 LED 状态指示灯。",
@@ -247,20 +247,20 @@ struct AppStrings {
                 advancedSettings: "高级设置",
                 systemBehavior: "系统行为",
                 openAtLogin: "登录时启动",
-                openAtLoginDesc: "登录后自动启动 Capsomnia。",
+                openAtLoginDesc: "登录后自动启动 NonSleepCapLock。",
                 displaySleepOnLidClose: "合盖时关闭显示屏",
-                displaySleepOnLidCloseDesc: "Capsomnia 开启时，仅在未连接外接显示器的情况下，合盖后让显示屏进入睡眠。",
+                displaySleepOnLidCloseDesc: "NonSleepCapLock 开启时，仅在未连接外接显示器的情况下，合盖后让显示屏进入睡眠。",
                 keyboardShortcut: "切换快捷键",
-                keyboardShortcutDesc: "即使已将 Caps Lock 分配给其他按键，也可以使用自定义快捷键开启或关闭 Capsomnia。Capsomnia 开启期间，绿色 Caps Lock 指示灯会保持亮起。",
+                keyboardShortcutDesc: "即使已将 Caps Lock 分配给其他按键，也可以使用自定义快捷键开启或关闭 NonSleepCapLock。NonSleepCapLock 开启期间，绿色 Caps Lock 指示灯会保持亮起。",
                 shortcutRecorderPlaceholder: "未设置",
                 shortcutRecorderRecording: "等待输入…",
                 shortcutRecorderAction: "录入",
                 shortcutRegistrationFailed: "该快捷键不可用",
-                openCapsomnia: "打开 Capsomnia",
+                openNonSleepCapLock: "打开 NonSleepCapLock",
                 quit: "退出",
                 settingsTitle: "设置",
-                initialSettingsNote: "仅在启用“防止输入锁定为大写”时才需要辅助功能权限。macOS 可能会显示名为“Taketo Fujimaki”的后台项目。",
-                welcomeTitle: "欢迎使用 Capsomnia",
+                initialSettingsNote: "仅在启用“防止输入锁定为大写”时才需要辅助功能权限。macOS 可能会显示名为“hideyuda”的后台项目。",
+                welcomeTitle: "欢迎使用 NonSleepCapLock",
                 explainerOnTitle: "Caps Lock 已开启",
                 explainerOnDesc: "系统睡眠已停用——无论开盖还是合盖，任务都会继续运行。",
                 explainerOffTitle: "Caps Lock 已关闭",
@@ -271,7 +271,7 @@ struct AppStrings {
                 getStarted: "开始使用",
                 tooltipOn: "Caps Lock 已开启：任务将保持运行",
                 tooltipOff: "Caps Lock 已关闭：正常睡眠",
-                tooltipError: "Capsomnia 无法更新睡眠设置——正在重试",
+                tooltipError: "NonSleepCapLock 无法更新睡眠设置——正在重试",
                 tooltipDedicatedPermission: "“防止输入锁定为大写”需要辅助功能权限——睡眠防止已关闭"
             )
         }

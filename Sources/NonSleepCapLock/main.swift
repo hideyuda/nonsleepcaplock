@@ -1,6 +1,6 @@
 import AppKit
 
 let app = NSApplication.shared
-let delegate = Capsomnia()
+let delegate = NonSleepCapLock()
 app.delegate = delegate
 app.run()

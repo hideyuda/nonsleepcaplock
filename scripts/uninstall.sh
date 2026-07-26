@@ -1,16 +1,16 @@
 #!/bin/zsh
 set -euo pipefail
 
-APP_NAME="Capsomnia"
-LABEL="com.github.fuji-mak.capsomnia"
+APP_NAME="NonSleepCapLock"
+LABEL="com.github.hideyuda.nonsleepcaplock"
 APP_BUNDLE="$HOME/Applications/$APP_NAME.app"
 SYSTEM_APP_BUNDLE="/Applications/$APP_NAME.app"
 LEGACY_INSTALL_DIR="$HOME/Library/Application Support/$APP_NAME"
 LAUNCH_AGENT="$HOME/Library/LaunchAgents/$LABEL.plist"
 SYSTEM_LAUNCH_AGENT="/Library/LaunchAgents/$LABEL.plist"
-HELPER_PATH="/Library/PrivilegedHelperTools/capsomnia-pmset"
-LEGACY_HELPER_PATH="/usr/local/sbin/capsomnia-pmset"
-SUDOERS_PATH="/etc/sudoers.d/capsomnia"
+HELPER_PATH="/Library/PrivilegedHelperTools/nonsleepcaplock-pmset"
+LEGACY_HELPER_PATH="/usr/local/sbin/nonsleepcaplock-pmset"
+SUDOERS_PATH="/etc/sudoers.d/nonsleepcaplock"
 
 launchctl bootout "gui/$(id -u)" "$LAUNCH_AGENT" 2>/dev/null || true
 launchctl bootout "gui/$(id -u)" "$SYSTEM_LAUNCH_AGENT" 2>/dev/null || true

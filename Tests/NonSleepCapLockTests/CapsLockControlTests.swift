@@ -1,5 +1,5 @@
 import XCTest
-@testable import Capsomnia
+@testable import NonSleepCapLock
 
 final class CapsLockControlTests: XCTestCase {
     func testToggleTurnsOffStateOn() {
@@ -104,8 +104,8 @@ final class CapsLockControlTests: XCTestCase {
 
     func testSystemToggleWhenHardwareTestIsEnabled() throws {
         try XCTSkipUnless(
-            ProcessInfo.processInfo.environment["CAPSOMNIA_HARDWARE_TEST"] == "1",
-            "Set CAPSOMNIA_HARDWARE_TEST=1 to exercise the real Caps Lock state."
+            ProcessInfo.processInfo.environment["NONSLEEPCAPLOCK_HARDWARE_TEST"] == "1",
+            "Set NONSLEEPCAPLOCK_HARDWARE_TEST=1 to exercise the real Caps Lock state."
         )
 
         let stateReader = SystemCapsLockStateReader()
@@ -137,11 +137,11 @@ final class CapsLockControlTests: XCTestCase {
     }
 
     func testSystemSetWhenHardwareTargetIsProvided() throws {
-        guard let rawTarget = ProcessInfo.processInfo.environment["CAPSOMNIA_HARDWARE_TARGET"] else {
-            throw XCTSkip("Set CAPSOMNIA_HARDWARE_TARGET=on or off to exercise an explicit state.")
+        guard let rawTarget = ProcessInfo.processInfo.environment["NONSLEEPCAPLOCK_HARDWARE_TARGET"] else {
+            throw XCTSkip("Set NONSLEEPCAPLOCK_HARDWARE_TARGET=on or off to exercise an explicit state.")
         }
         guard rawTarget == "on" || rawTarget == "off" else {
-            XCTFail("CAPSOMNIA_HARDWARE_TARGET must be on or off.")
+            XCTFail("NONSLEEPCAPLOCK_HARDWARE_TARGET must be on or off.")
             return
         }
 

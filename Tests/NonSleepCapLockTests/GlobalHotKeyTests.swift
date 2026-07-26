@@ -1,7 +1,7 @@
 import AppKit
 import Carbon.HIToolbox
 import XCTest
-@testable import Capsomnia
+@testable import NonSleepCapLock
 
 final class GlobalHotKeyTests: XCTestCase {
     func testShortcutBuildsDisplayAndCarbonModifiers() {

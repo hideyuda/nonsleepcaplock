@@ -1,7 +1,7 @@
 #!/bin/zsh
 set -euo pipefail
 
-APP_NAME="Capsomnia"
+APP_NAME="NonSleepCapLock"
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 
 if (( $# > 1 )); then

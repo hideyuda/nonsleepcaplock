@@ -1,7 +1,7 @@
 import AppKit
 import Foundation
 
-final class Capsomnia: NSObject, NSApplicationDelegate {
+final class NonSleepCapLock: NSObject, NSApplicationDelegate {
     private var lastAppliedState: Bool?
     private var failedSleepState: Bool?
     private var nextSleepStateRetryAt = Date.distantPast
@@ -102,7 +102,7 @@ final class Capsomnia: NSObject, NSApplicationDelegate {
         showSettingsWindow(page: currentSettingsPage())
     }
 
-    /// The state Capsomnia is acting on: the last state it applied, falling
+    /// The state NonSleepCapLock is acting on: the last state it applied, falling
     /// back to the live hardware Caps Lock state before the first apply.
     private var currentCapsLockState: Bool {
         lastAppliedState ?? capsLockStateReader.currentState() ?? false
@@ -174,7 +174,7 @@ final class Capsomnia: NSObject, NSApplicationDelegate {
         menu.setSubmenu(languageMenu, for: languageItem)
         menu.addItem(languageItem)
 
-        let openItem = NSMenuItem(title: strings.openCapsomnia, action: #selector(openCapsomnia), keyEquivalent: "o")
+        let openItem = NSMenuItem(title: strings.openNonSleepCapLock, action: #selector(openNonSleepCapLock), keyEquivalent: "o")
         openItem.target = self
         menu.addItem(openItem)
         menu.addItem(NSMenuItem.separator())
@@ -237,7 +237,7 @@ final class Capsomnia: NSObject, NSApplicationDelegate {
         setLanguage(language)
     }
 
-    @objc private func openCapsomnia() {
+    @objc private func openNonSleepCapLock() {
         showSettingsWindow(page: currentSettingsPage())
     }
 

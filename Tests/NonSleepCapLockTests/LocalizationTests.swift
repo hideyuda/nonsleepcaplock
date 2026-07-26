@@ -1,5 +1,5 @@
 import XCTest
-@testable import Capsomnia
+@testable import NonSleepCapLock
 
 final class LocalizationTests: XCTestCase {
     func testPreferredLanguageSelectsSupportedLanguage() {

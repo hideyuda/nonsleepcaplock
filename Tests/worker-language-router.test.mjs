@@ -30,7 +30,7 @@ test("locale helpers normalize supported values", () => {
   assert.equal(normalizeLocale("zh-Hans"), "zh-hans");
   assert.equal(normalizeLocale("ko"), "ko");
   assert.equal(normalizeLocale("fr"), null);
-  assert.equal(readCookie("theme=dark; capsomnia_locale=ja", "capsomnia_locale"), "ja");
+  assert.equal(readCookie("theme=dark; nonsleepcaplock_locale=ja", "nonsleepcaplock_locale"), "ja");
 });
 
 test("Accept-Language respects quality and supported-language order", () => {
@@ -45,7 +45,7 @@ test("Accept-Language respects quality and supported-language order", () => {
 test("root stays English when no supported preference is present", async () => {
   const origin = originRecorder();
   const response = await handleRequest(
-    new Request("https://capsomnia.com/", {
+    new Request("https://nonsleepcaplock.sakuraai.co/", {
       headers: { "Accept-Language": "fr-FR,fr;q=0.9" }
     }),
     origin.fetch
@@ -65,7 +65,7 @@ test("root redirects Japanese, Chinese, and Korean preferences temporarily", asy
   ]) {
     const origin = originRecorder();
     const response = await handleRequest(
-      new Request(`https://capsomnia.com/?utm_source=test`, {
+      new Request(`https://nonsleepcaplock.sakuraai.co/?utm_source=test`, {
         headers: { "Accept-Language": acceptLanguage }
       }),
       origin.fetch
@@ -74,7 +74,7 @@ test("root redirects Japanese, Chinese, and Korean preferences temporarily", asy
     assert.equal(response.status, 302);
     assert.equal(
       response.headers.get("Location"),
-      `https://capsomnia.com${expectedPath}?utm_source=test`
+      `https://nonsleepcaplock.sakuraai.co${expectedPath}?utm_source=test`
     );
     assert.equal(response.headers.get("Cache-Control"), "private, no-store");
     assert.equal(response.headers.get("Vary"), "Accept-Language, Cookie");
@@ -86,22 +86,22 @@ test("root redirects Japanese, Chinese, and Korean preferences temporarily", asy
 test("remembered manual choice overrides Accept-Language", async () => {
   const japaneseOrigin = originRecorder();
   const japaneseResponse = await handleRequest(
-    new Request("https://capsomnia.com/", {
+    new Request("https://nonsleepcaplock.sakuraai.co/", {
       headers: {
         "Accept-Language": "en-US",
-        Cookie: "capsomnia_locale=ja"
+        Cookie: "nonsleepcaplock_locale=ja"
       }
     }),
     japaneseOrigin.fetch
   );
-  assert.equal(japaneseResponse.headers.get("Location"), "https://capsomnia.com/ja/");
+  assert.equal(japaneseResponse.headers.get("Location"), "https://nonsleepcaplock.sakuraai.co/ja/");
 
   const englishOrigin = originRecorder();
   const englishResponse = await handleRequest(
-    new Request("https://capsomnia.com/", {
+    new Request("https://nonsleepcaplock.sakuraai.co/", {
       headers: {
         "Accept-Language": "ja-JP",
-        Cookie: "capsomnia_locale=en"
+        Cookie: "nonsleepcaplock_locale=en"
       }
     }),
     englishOrigin.fetch
@@ -111,15 +111,15 @@ test("remembered manual choice overrides Accept-Language", async () => {
 
   const koreanOrigin = originRecorder();
   const koreanResponse = await handleRequest(
-    new Request("https://capsomnia.com/", {
+    new Request("https://nonsleepcaplock.sakuraai.co/", {
       headers: {
         "Accept-Language": "ja-JP",
-        Cookie: "capsomnia_locale=ko"
+        Cookie: "nonsleepcaplock_locale=ko"
       }
     }),
     koreanOrigin.fetch
   );
-  assert.equal(koreanResponse.headers.get("Location"), "https://capsomnia.com/ko/");
+  assert.equal(koreanResponse.headers.get("Location"), "https://nonsleepcaplock.sakuraai.co/ko/");
   assert.equal(koreanOrigin.requests.length, 0);
 });
 
@@ -127,7 +127,7 @@ test("explicit language choice sets a cookie and cleans the URL", async () => {
   const origin = originRecorder();
   const response = await handleRequest(
     new Request(
-      "https://capsomnia.com/ja/?lang=en&utm_campaign=language-menu",
+      "https://nonsleepcaplock.sakuraai.co/ja/?lang=en&utm_campaign=language-menu",
       { headers: { "Accept-Language": "ja-JP" } }
     ),
     origin.fetch
@@ -136,11 +136,11 @@ test("explicit language choice sets a cookie and cleans the URL", async () => {
   assert.equal(response.status, 302);
   assert.equal(
     response.headers.get("Location"),
-    "https://capsomnia.com/?utm_campaign=language-menu"
+    "https://nonsleepcaplock.sakuraai.co/?utm_campaign=language-menu"
   );
   assert.match(
     response.headers.get("Set-Cookie"),
-    /^capsomnia_locale=en; Path=\/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax$/
+    /^nonsleepcaplock_locale=en; Path=\/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax$/
   );
   assert.equal(origin.requests.length, 0);
 });
@@ -149,7 +149,7 @@ test("explicit Korean choice sets a Korean cookie and cleans the URL", async () 
   const origin = originRecorder();
   const response = await handleRequest(
     new Request(
-      "https://capsomnia.com/?lang=ko&utm_campaign=language-menu",
+      "https://nonsleepcaplock.sakuraai.co/?lang=ko&utm_campaign=language-menu",
       { headers: { "Accept-Language": "en-US" } }
     ),
     origin.fetch
@@ -158,11 +158,11 @@ test("explicit Korean choice sets a Korean cookie and cleans the URL", async () 
   assert.equal(response.status, 302);
   assert.equal(
     response.headers.get("Location"),
-    "https://capsomnia.com/ko/?utm_campaign=language-menu"
+    "https://nonsleepcaplock.sakuraai.co/ko/?utm_campaign=language-menu"
   );
   assert.match(
     response.headers.get("Set-Cookie"),
-    /^capsomnia_locale=ko; Path=\/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax$/
+    /^nonsleepcaplock_locale=ko; Path=\/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax$/
   );
   assert.equal(origin.requests.length, 0);
 });
@@ -171,7 +171,7 @@ test("legacy English paths redirect permanently and remember English", async () 
   for (const path of ["/en", "/en/"]) {
     const origin = originRecorder();
     const response = await handleRequest(
-      new Request(`https://capsomnia.com${path}?utm_source=legacy`, {
+      new Request(`https://nonsleepcaplock.sakuraai.co${path}?utm_source=legacy`, {
         headers: { "Accept-Language": "ja-JP" }
       }),
       origin.fetch
@@ -180,12 +180,12 @@ test("legacy English paths redirect permanently and remember English", async () 
     assert.equal(response.status, 301);
     assert.equal(
       response.headers.get("Location"),
-      "https://capsomnia.com/?utm_source=legacy"
+      "https://nonsleepcaplock.sakuraai.co/?utm_source=legacy"
     );
     assert.equal(response.headers.get("Cache-Control"), "private, no-store");
     assert.match(
       response.headers.get("Set-Cookie"),
-      /^capsomnia_locale=en; Path=\/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax$/
+      /^nonsleepcaplock_locale=en; Path=\/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax$/
     );
     assert.equal(origin.requests.length, 0);
   }
@@ -194,7 +194,7 @@ test("legacy English paths redirect permanently and remember English", async () 
 test("localized paths and non-navigation methods pass through", async () => {
   const localizedOrigin = originRecorder();
   const localizedResponse = await handleRequest(
-    new Request("https://capsomnia.com/ja/", {
+    new Request("https://nonsleepcaplock.sakuraai.co/ja/", {
       headers: { "Accept-Language": "en-US" }
     }),
     localizedOrigin.fetch
@@ -204,7 +204,7 @@ test("localized paths and non-navigation methods pass through", async () => {
 
   const postOrigin = originRecorder();
   const postResponse = await handleRequest(
-    new Request("https://capsomnia.com/", {
+    new Request("https://nonsleepcaplock.sakuraai.co/", {
       method: "POST",
       body: "payload"
     }),

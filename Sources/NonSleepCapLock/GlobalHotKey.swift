@@ -144,7 +144,7 @@ struct KeyboardShortcut: Equatable {
     }
 }
 
-private func capsomniaGlobalHotKeyHandler(
+private func nonsleepcaplockGlobalHotKeyHandler(
     _: EventHandlerCallRef?,
     _ event: EventRef?,
     _ userData: UnsafeMutableRawPointer?
@@ -240,7 +240,7 @@ final class GlobalHotKeyManager {
         )
         eventHandlerStatus = InstallEventHandler(
             GetApplicationEventTarget(),
-            capsomniaGlobalHotKeyHandler,
+            nonsleepcaplockGlobalHotKeyHandler,
             1,
             &eventType,
             Unmanaged.passUnretained(self).toOpaque(),

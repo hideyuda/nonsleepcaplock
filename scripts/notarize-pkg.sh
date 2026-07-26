@@ -3,9 +3,9 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$ROOT_DIR/resources/Info.plist")"
-PKG_PATH="${1:-$ROOT_DIR/dist/Capsomnia-$VERSION.pkg}"
-NOTARY_PROFILE="${NOTARY_PROFILE:-capsomnia-notary}"
-STABLE_PKG="$ROOT_DIR/dist/Capsomnia.pkg"
+PKG_PATH="${1:-$ROOT_DIR/dist/NonSleepCapLock-$VERSION.pkg}"
+NOTARY_PROFILE="${NOTARY_PROFILE:-nonsleepcaplock-notary}"
+STABLE_PKG="$ROOT_DIR/dist/NonSleepCapLock.pkg"
 CHECKSUMS_PATH="$ROOT_DIR/dist/SHA256SUMS.txt"
 
 case "$PKG_PATH" in

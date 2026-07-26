@@ -154,7 +154,7 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
         } else {
             window?.title = strings.settingsTitle
         }
-        titleLabel.stringValue = isInitialSetup ? strings.welcomeTitle : "Capsomnia"
+        titleLabel.stringValue = isInitialSetup ? strings.welcomeTitle : "NonSleepCapLock"
         advancedTitleLabel.stringValue = strings.advancedSettings
         updateBackButtonText(strings)
 

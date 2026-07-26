@@ -17,14 +17,14 @@ jobs:
         run: swift test
       - name: Verify native privileged helper
         run: |
-          file .build/release/capsomnia-pmset | grep -q 'Mach-O'
+          file .build/release/nonsleepcaplock-pmset | grep -q 'Mach-O'
           set +e
-          .build/release/capsomnia-pmset invalid-mode
+          .build/release/nonsleepcaplock-pmset invalid-mode
           helper_status=$?
           set -e
           test "$helper_status" -eq 64
       - name: Build and verify unsigned package payload
-        run: SKIP_SIGNING=true ./scripts/build-pkg.sh "$RUNNER_TEMP/capsomnia-pkg"
+        run: SKIP_SIGNING=true ./scripts/build-pkg.sh "$RUNNER_TEMP/nonsleepcaplock-pkg"
       - name: Check shell scripts
         run: |
           zsh -n scripts/build-app.sh
@@ -51,17 +51,15 @@ jobs:
         run: |
           test -f docs/robots.txt
           test -f docs/sitemap.xml
-          test -f docs/googlee5de8ad27617297a.html
           test -f docs/ja/index.html
           test -f docs/zh-hans/index.html
           test -f docs/ko/index.html
-          test "$(cat docs/CNAME)" = 'capsomnia.com'
-          grep -q 'https://capsomnia.com/' docs/sitemap.xml
-          grep -q 'https://capsomnia.com/ja/' docs/sitemap.xml
-          grep -q 'https://capsomnia.com/zh-hans/' docs/sitemap.xml
-          grep -q 'https://capsomnia.com/ko/' docs/sitemap.xml
-          grep -q 'Sitemap: https://capsomnia.com/sitemap.xml' docs/robots.txt
-          grep -q 'google-site-verification: googlee5de8ad27617297a.html' docs/googlee5de8ad27617297a.html
+          test "$(cat docs/CNAME)" = 'nonsleepcaplock.sakuraai.co'
+          grep -q 'https://nonsleepcaplock.sakuraai.co/' docs/sitemap.xml
+          grep -q 'https://nonsleepcaplock.sakuraai.co/ja/' docs/sitemap.xml
+          grep -q 'https://nonsleepcaplock.sakuraai.co/zh-hans/' docs/sitemap.xml
+          grep -q 'https://nonsleepcaplock.sakuraai.co/ko/' docs/sitemap.xml
+          grep -q 'Sitemap: https://nonsleepcaplock.sakuraai.co/sitemap.xml' docs/robots.txt
           grep -q '"@type": "SoftwareApplication"' docs/index.html
           grep -q '"inLanguage": "en"' docs/index.html
           grep -q '"inLanguage": "ja"' docs/ja/index.html

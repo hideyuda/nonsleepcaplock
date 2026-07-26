@@ -1,6 +1,6 @@
 import AppKit
 import XCTest
-@testable import Capsomnia
+@testable import NonSleepCapLock
 
 @MainActor
 final class SettingsWindowControllerTests: XCTestCase {

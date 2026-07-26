@@ -2,64 +2,56 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 
-const siteUrl = "https://capsomnia.com/";
+const siteUrl = "https://nonsleepcaplock.sakuraai.co/";
 const pages = [
   {
     code: "en",
     file: "../docs/index.html",
     path: "",
     currentHref: "/?lang=en",
-    title: "Capsomnia — Caps Lock as a physical keep-awake switch for macOS",
+    title: "NonSleepCapLock — Caps Lock as a physical keep-awake switch for macOS",
     content: "Give Caps Lock",
     shortcutHeading: "Use the key that works for you",
-    shortcutPreview: "/app-preview-shortcut-en.png",
-    productHuntAria: "View Capsomnia on Product Hunt",
-    productHuntAlt: "Capsomnia — Caps Lock keeps your Mac awake, even with the lid closed | Product Hunt"
+    shortcutPreview: "/app-preview-shortcut-en.png"
   },
   {
     code: "ja",
     file: "../docs/ja/index.html",
     path: "ja/",
     currentHref: "/ja/?lang=ja",
-    title: "Capsomnia — Caps LockをMacの物理スリープ防止スイッチに",
+    title: "NonSleepCapLock — Caps LockをMacの物理スリープ防止スイッチに",
     content: "Macの<span class=\"catch-accent\">最も無駄なキー</span>",
     shortcutHeading: "自由にキー設定",
-    shortcutPreview: "/app-preview-shortcut-ja.png",
-    productHuntAria: "Product HuntでCapsomniaを見る",
-    productHuntAlt: "Capsomnia — 蓋を閉じてもMacを起こしておく | Product Hunt"
+    shortcutPreview: "/app-preview-shortcut-ja.png"
   },
   {
     code: "zh-Hans",
     file: "../docs/zh-hans/index.html",
     path: "zh-hans/",
     currentHref: "/zh-hans/?lang=zh-hans",
-    title: "Capsomnia — 把 Caps Lock 变成 macOS 实体防休眠开关",
+    title: "NonSleepCapLock — 把 Caps Lock 变成 macOS 实体防休眠开关",
     content: "让 Caps Lock",
     shortcutHeading: "自由设置按键",
-    shortcutPreview: "/app-preview-shortcut-en.png",
-    productHuntAria: "在 Product Hunt 上查看 Capsomnia",
-    productHuntAlt: "Capsomnia — 即使合盖也能让 Mac 保持唤醒 | Product Hunt"
+    shortcutPreview: "/app-preview-shortcut-en.png"
   },
   {
     code: "ko",
     file: "../docs/ko/index.html",
     path: "ko/",
     currentHref: "/ko/?lang=ko",
-    title: "Capsomnia — Caps Lock을 macOS 잠자기 방지 스위치로",
+    title: "NonSleepCapLock — Caps Lock을 macOS 잠자기 방지 스위치로",
     content: "Caps Lock에<br><span class=\"catch-accent\">제대로 된 일을 맡기세요</span>",
     shortcutHeading: "원하는 키로 자유롭게",
-    shortcutPreview: "/app-preview-shortcut-en.png",
-    productHuntAria: "Product Hunt에서 Capsomnia 보기",
-    productHuntAlt: "Capsomnia — 덮개를 닫아도 Mac을 깨워 두기 | Product Hunt"
+    shortcutPreview: "/app-preview-shortcut-en.png"
   }
 ];
 
 const expectedAlternates = [
-  '<link rel="alternate" hreflang="en" href="https://capsomnia.com/" />',
-  '<link rel="alternate" hreflang="ja" href="https://capsomnia.com/ja/" />',
-  '<link rel="alternate" hreflang="zh-Hans" href="https://capsomnia.com/zh-hans/" />',
-  '<link rel="alternate" hreflang="ko" href="https://capsomnia.com/ko/" />',
-  '<link rel="alternate" hreflang="x-default" href="https://capsomnia.com/" />'
+  '<link rel="alternate" hreflang="en" href="https://nonsleepcaplock.sakuraai.co/" />',
+  '<link rel="alternate" hreflang="ja" href="https://nonsleepcaplock.sakuraai.co/ja/" />',
+  '<link rel="alternate" hreflang="zh-Hans" href="https://nonsleepcaplock.sakuraai.co/zh-hans/" />',
+  '<link rel="alternate" hreflang="ko" href="https://nonsleepcaplock.sakuraai.co/ko/" />',
+  '<link rel="alternate" hreflang="x-default" href="https://nonsleepcaplock.sakuraai.co/" />'
 ];
 
 for (const page of pages) {
@@ -75,19 +67,16 @@ for (const page of pages) {
     assert.ok(html.includes(page.content));
     assert.ok(html.includes(page.shortcutHeading));
     assert.ok(html.includes(`src="${page.shortcutPreview}"`));
-    assert.ok(html.includes(`aria-label="${page.productHuntAria}"`));
-    assert.ok(html.includes(`alt="${page.productHuntAlt}"`));
-    assert.ok(html.includes("post_id=1200286&amp;theme=light&amp;period=daily"));
     assert.equal((html.match(/aria-labelledby="custom-shortcut-title"/g) ?? []).length, 1);
     assert.doesNotMatch(html, /Actual settings screen|実際の設定画面|实际设置界面|실제 설정 화면/);
     for (const trafficLight of ["#ff5f57", "#febc2e", "#28c840"]) {
       assert.ok(html.includes(trafficLight));
     }
-    assert.doesNotMatch(html, /data-i18n|capsomnia\.js/);
+    assert.doesNotMatch(html, /data-i18n|nonsleepcaplock\.js/);
     assert.ok(html.includes('<details class="language-menu relative shrink-0">'));
-    assert.ok(html.includes("<span>Capsomnia</span>"));
+    assert.ok(html.includes("<span>NonSleepCapLock</span>"));
     assert.equal((html.match(/class="language-option /g) ?? []).length, pages.length);
-    assert.doesNotMatch(html, /lang-switch|lang-btn|hidden sm:inline">Capsomnia/);
+    assert.doesNotMatch(html, /lang-switch|lang-btn|hidden sm:inline">NonSleepCapLock/);
 
     const languageSummaryClasses = html.match(
       /<summary\s+class="([^"]+)"/
@@ -145,8 +134,7 @@ for (const readme of readmes) {
   test(`${readme} keeps download prominent and language links secondary`, () => {
     const markdown = readFileSync(new URL(readme, import.meta.url), "utf8");
 
-    assert.ok(markdown.includes("img.shields.io/badge/Download-Capsomnia.pkg-"));
-    assert.ok(markdown.includes("top-post-badge.svg?post_id=1200286&amp;theme=light&amp;period=daily"));
+    assert.ok(markdown.includes("img.shields.io/badge/Download-NonSleepCapLock.pkg-"));
     assert.doesNotMatch(markdown, /img\.shields\.io\/badge\/README-(?:EN|JA|ZH|KO)-/);
   });
 }

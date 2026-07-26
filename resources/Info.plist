@@ -7,22 +7,22 @@
   <string>en</string>
 
   <key>CFBundleDisplayName</key>
-  <string>Capsomnia</string>
+  <string>NonSleepCapLock</string>
 
   <key>CFBundleExecutable</key>
-  <string>Capsomnia</string>
+  <string>NonSleepCapLock</string>
 
   <key>CFBundleIconFile</key>
   <string>AppIcon</string>
 
   <key>CFBundleIdentifier</key>
-  <string>com.github.fuji-mak.capsomnia</string>
+  <string>com.github.hideyuda.nonsleepcaplock</string>
 
   <key>CFBundleInfoDictionaryVersion</key>
   <string>6.0</string>
 
   <key>CFBundleName</key>
-  <string>Capsomnia</string>
+  <string>NonSleepCapLock</string>
 
   <key>CFBundlePackageType</key>
   <string>APPL</string>

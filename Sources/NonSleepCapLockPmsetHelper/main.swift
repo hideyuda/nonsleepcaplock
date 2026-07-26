@@ -1,7 +1,7 @@
 import Darwin
 import Foundation
 
-private let usage = "usage: capsomnia-pmset on|off|display-sleep\n"
+private let usage = "usage: nonsleepcaplock-pmset on|off|display-sleep\n"
 
 guard CommandLine.arguments.count == 2 else {
     FileHandle.standardError.write(Data(usage.utf8))
@@ -30,7 +30,7 @@ do {
     process.waitUntilExit()
     exit(process.terminationStatus)
 } catch {
-    let message = "capsomnia-pmset: could not run /usr/bin/pmset: \(error)\n"
+    let message = "nonsleepcaplock-pmset: could not run /usr/bin/pmset: \(error)\n"
     FileHandle.standardError.write(Data(message.utf8))
     exit(70)
 }

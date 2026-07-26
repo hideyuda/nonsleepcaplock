@@ -1,16 +1,16 @@
 #!/bin/zsh
 set -euo pipefail
 
-APP_NAME="Capsomnia"
-LABEL="com.github.fuji-mak.capsomnia"
+APP_NAME="NonSleepCapLock"
+LABEL="com.github.hideyuda.nonsleepcaplock"
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 APP_BUNDLE="$HOME/Applications/$APP_NAME.app"
 LEGACY_INSTALL_DIR="$HOME/Library/Application Support/$APP_NAME"
 LOG_DIR="$HOME/Library/Logs/$APP_NAME"
 LAUNCH_AGENT="$HOME/Library/LaunchAgents/$LABEL.plist"
-HELPER_PATH="/Library/PrivilegedHelperTools/capsomnia-pmset"
-LEGACY_HELPER_PATH="/usr/local/sbin/capsomnia-pmset"
-SUDOERS_PATH="/etc/sudoers.d/capsomnia"
+HELPER_PATH="/Library/PrivilegedHelperTools/nonsleepcaplock-pmset"
+LEGACY_HELPER_PATH="/usr/local/sbin/nonsleepcaplock-pmset"
+SUDOERS_PATH="/etc/sudoers.d/nonsleepcaplock"
 CURRENT_USER="$(id -un)"
 
 if [[ "$CURRENT_USER" == *[!A-Za-z0-9._-]* ]]; then
@@ -40,12 +40,12 @@ BUILT_APP="$("$ROOT_DIR/scripts/build-app.sh" "$build_tmp/$APP_NAME.app")"
 sudo /bin/mkdir -p "$(dirname "$HELPER_PATH")" "$(dirname "$SUDOERS_PATH")"
 sudo /usr/sbin/chown root:wheel "$(dirname "$HELPER_PATH")" "$(dirname "$SUDOERS_PATH")"
 sudo /bin/chmod 0755 "$(dirname "$HELPER_PATH")" "$(dirname "$SUDOERS_PATH")"
-sudo /usr/bin/install -o root -g wheel -m 0755 ".build/release/capsomnia-pmset" "$HELPER_PATH"
+sudo /usr/bin/install -o root -g wheel -m 0755 ".build/release/nonsleepcaplock-pmset" "$HELPER_PATH"
 sudo /bin/rm -f "$LEGACY_HELPER_PATH"
 
 sudoers_tmp="$(mktemp)"
 cat > "$sudoers_tmp" <<EOF
-# Allow Capsomnia to toggle only its fixed pmset helper.
+# Allow NonSleepCapLock to toggle only its fixed pmset helper.
 $CURRENT_USER ALL=(root) NOPASSWD: $HELPER_PATH on, $HELPER_PATH off, $HELPER_PATH display-sleep
 EOF
 

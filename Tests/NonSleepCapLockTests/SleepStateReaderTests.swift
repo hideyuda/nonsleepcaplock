@@ -1,6 +1,6 @@
 import CoreGraphics
 import XCTest
-@testable import Capsomnia
+@testable import NonSleepCapLock
 
 final class SleepStateReaderTests: XCTestCase {
     func testParsesDisabledState() {

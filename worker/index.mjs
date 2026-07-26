@@ -1,4 +1,4 @@
-const COOKIE_NAME = "capsomnia_locale";
+const COOKIE_NAME = "nonsleepcaplock_locale";
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 const LANGUAGE_QUERY = "lang";
 

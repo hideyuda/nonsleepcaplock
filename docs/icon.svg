@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
-  <title id="title">Capsomnia icon</title>
+  <title id="title">NonSleepCapLock icon</title>
   <desc id="desc">A lime-green Caps Lock LED on a pure black background.</desc>
   <defs>
     <radialGradient id="ledGlow" cx="50%" cy="50%" r="50%">
