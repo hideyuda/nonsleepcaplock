@@ -46,11 +46,31 @@ rebrand script handle the *names*.
 `LICENSE` and `scripts/credits/` are intentionally excluded from the rewrite: they
 must keep naming the upstream author.
 
+## Installing
+
+This fork is built and installed from source, not from a signed `.pkg`:
+
+```sh
+./scripts/install.sh     # builds release, installs to ~/Applications, needs sudo
+./scripts/uninstall.sh   # removes app, helper, sudoers rule, LaunchAgent
+```
+
+A locally built app never gets a quarantine attribute, so Gatekeeper does not
+require a signature. Re-run `install.sh` after every `sync-upstream.sh` to pick
+up upstream changes.
+
+Note: the app is signed ad hoc, so macOS may drop the Accessibility permission
+after a rebuild. Re-grant it in System Settings → Privacy & Security →
+Accessibility if "Prevent all-caps typing" stops working.
+
 ## Not yet configured for this fork
 
-- **Code signing / notarization.** `scripts/build-pkg.sh` defaults to a `TEAMID`
-  placeholder. Set `APP_SIGN_ID` / `PKG_SIGN_ID` to your own Developer ID, or build
-  locally with `SKIP_SIGNING=true`.
+- **Code signing / notarization.** Not set up — this fork is not distributed as a
+  signed package. `scripts/build-pkg.sh` defaults to a `TEAMID` placeholder and
+  will fail at `codesign` unless you pass `SKIP_SIGNING=true` (what CI does) or
+  set `APP_SIGN_ID` / `PKG_SIGN_ID` to a real Developer ID. Distributing a `.pkg`
+  would require an Apple Developer Program membership with both a Developer ID
+  Application and a Developer ID Installer certificate.
 - **Site hosting.** `docs/CNAME` and `wrangler.jsonc` point at
   `nonsleepcaplock.sakuraai.co`; DNS and the Cloudflare Worker route still need to
   be pointed at this repo's Pages deployment.
