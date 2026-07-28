@@ -249,6 +249,9 @@ final class NonSleepCapLock: NSObject, NSApplicationDelegate {
     private func showSettingsWindow(page: SettingsPage) {
         if settingsWindowController == nil {
             settingsWindowController = SettingsWindowController(
+                onAwakeUntilChange: { [weak self] deadline in
+                    self?.setAwakeUntil(deadline)
+                },
                 onDedicatedCapsLockModeChange: { [weak self] enabled in
                     self?.setDedicatedCapsLockMode(enabled)
                 },
@@ -290,6 +293,19 @@ final class NonSleepCapLock: NSObject, NSApplicationDelegate {
         rebuildStatusMenu()
         settingsWindowController?.reloadText()
         log("preference show_menu_bar_icon=\(enabled ? "on" : "off")")
+    }
+
+    private func setAwakeUntil(_ deadline: Date?) {
+        if let deadline, deadline > Date() {
+            Preferences.awakeUntil = deadline
+            apply(capsLockOn: true, reason: "schedule_start")
+            log("schedule start deadline=\(deadline.timeIntervalSince1970)")
+        } else {
+            Preferences.awakeUntil = nil
+            applyCurrentCapsLockState(reason: "schedule_stop")
+            log("schedule stop")
+        }
+        settingsWindowController?.refreshAwakeSchedule(deadline: Preferences.awakeUntil)
     }
 
     private func setDedicatedCapsLockMode(_ enabled: Bool) {
@@ -408,6 +424,11 @@ final class NonSleepCapLock: NSObject, NSApplicationDelegate {
     }
 
     private func applyCurrentCapsLockState(reason: String) {
+        if let scheduledState = scheduledAwakeState(reason: reason) {
+            apply(capsLockOn: scheduledState, reason: "\(reason)_schedule")
+            return
+        }
+
         let filterReady = ensureDedicatedCapsLockFilter(
             promptForPermission: false,
             reason: reason
@@ -433,6 +454,23 @@ final class NonSleepCapLock: NSObject, NSApplicationDelegate {
 
         hasLoggedMissingCapsLockState = false
         apply(capsLockOn: capsLockOn, reason: reason)
+    }
+
+    /// A dashboard timer temporarily takes precedence over the physical key
+    /// without changing Caps Lock or the user's typing behavior.
+    private func scheduledAwakeState(reason: String) -> Bool? {
+        let now = Date()
+        if let deadline = Preferences.awakeUntil {
+            if deadline > now {
+                return true
+            }
+
+            Preferences.awakeUntil = nil
+            settingsWindowController?.refreshAwakeSchedule(deadline: nil)
+            log("\(reason) schedule expired")
+        }
+
+        return nil
     }
 
     private func ensureDedicatedCapsLockFilter(
@@ -604,7 +642,11 @@ final class NonSleepCapLock: NSObject, NSApplicationDelegate {
         guard let button = statusItem?.button else { return }
         let strings = AppStrings.current()
         button.image = capsLockOn ? onImage : offImage
-        button.toolTip = capsLockOn ? strings.tooltipOn : strings.tooltipOff
+        if let deadline = Preferences.awakeUntil, deadline > Date() {
+            button.toolTip = strings.tooltipSchedule
+        } else {
+            button.toolTip = capsLockOn ? strings.tooltipOn : strings.tooltipOff
+        }
     }
 
     private func refreshStatus(capsLockOn: Bool) {

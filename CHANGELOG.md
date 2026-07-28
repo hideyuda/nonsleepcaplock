@@ -4,6 +4,9 @@ All notable changes to NonSleepCapLock will be documented in this file.
 
 ## Unreleased
 
+- Add a persistent dashboard timer that can keep the Mac awake for a chosen number of minutes or hours, or until a chosen clock time.
+- Let the timer prevent sleep without changing the physical Caps Lock state or typing behavior, then resume normal Caps Lock control when it ends.
+
 ## 2.0.2 - 2026-07-24
 
 - Replace the nonfunctional clickable Clear control with concise Del and Esc keyboard hints while editing an assigned shortcut.

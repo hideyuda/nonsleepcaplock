@@ -80,6 +80,17 @@ enum AppLanguage: String, CaseIterable {
 }
 
 struct AppStrings {
+    let stayAwake: String
+    let stayAwakeInactive: String
+    let stayAwakeUntil: String
+    let durationAmount: String
+    let minutes: String
+    let hours: String
+    let startDuration: String
+    let untilTime: String
+    let startUntilTime: String
+    let stopStayingAwake: String
+    let invalidDuration: String
     let dedicatedCapsLockMode: String
     let dedicatedCapsLockModeDesc: String
     let toggleCapsLock: String
@@ -113,6 +124,7 @@ struct AppStrings {
     let getStarted: String
     let tooltipOn: String
     let tooltipOff: String
+    let tooltipSchedule: String
     let tooltipError: String
     let tooltipDedicatedPermission: String
 
@@ -124,6 +136,17 @@ struct AppStrings {
         switch language {
         case .english:
             AppStrings(
+                stayAwake: "Stay Awake",
+                stayAwakeInactive: "No timer — Caps Lock controls sleep normally.",
+                stayAwakeUntil: "Staying awake until %@",
+                durationAmount: "Amount",
+                minutes: "minutes",
+                hours: "hours",
+                startDuration: "Start",
+                untilTime: "Until",
+                startUntilTime: "Set",
+                stopStayingAwake: "Stop",
+                invalidDuration: "Enter a valid duration.",
                 dedicatedCapsLockMode: "Prevent all-caps typing",
                 dedicatedCapsLockModeDesc: "When NonSleepCapLock is on, Caps Lock no longer forces uppercase input. Shift still types uppercase letters. Requires Accessibility permission.",
                 toggleCapsLock: "Toggle Caps Lock",
@@ -157,11 +180,23 @@ struct AppStrings {
                 getStarted: "Get started",
                 tooltipOn: "Caps Lock ON: processes stay awake",
                 tooltipOff: "Caps Lock OFF: normal sleep",
+                tooltipSchedule: "Timer active: processes stay awake",
                 tooltipError: "NonSleepCapLock could not update the sleep setting — retrying",
                 tooltipDedicatedPermission: "“Prevent all-caps typing” requires Accessibility permission — sleep prevention is off"
             )
         case .korean:
             AppStrings(
+                stayAwake: "잠자기 방지 타이머",
+                stayAwakeInactive: "타이머 없음 — Caps Lock으로 평소처럼 제어합니다.",
+                stayAwakeUntil: "%@까지 잠자기 방지 중",
+                durationAmount: "시간",
+                minutes: "분",
+                hours: "시간",
+                startDuration: "시작",
+                untilTime: "종료 시각",
+                startUntilTime: "설정",
+                stopStayingAwake: "중지",
+                invalidDuration: "올바른 시간을 입력하세요.",
                 dedicatedCapsLockMode: "대문자 고정 방지",
                 dedicatedCapsLockModeDesc: "NonSleepCapLock가 켜져 있을 때 입력이 대문자로 고정되지 않도록 합니다. Shift를 누른 대문자 입력은 그대로 사용할 수 있습니다. 손쉬운 사용 권한이 필요합니다.",
                 toggleCapsLock: "Caps Lock 전환",
@@ -195,11 +230,23 @@ struct AppStrings {
                 getStarted: "시작하기",
                 tooltipOn: "Caps Lock 켜짐: 잠자기 방지 중",
                 tooltipOff: "Caps Lock 꺼짐: 평소 잠자기",
+                tooltipSchedule: "타이머 작동 중: 잠자기 방지 중",
                 tooltipError: "잠자기 설정을 바꾸지 못했습니다. 다시 시도 중입니다.",
                 tooltipDedicatedPermission: "대문자 고정 방지 기능에는 손쉬운 사용 권한이 필요합니다. 잠자기 방지는 꺼져 있습니다."
             )
         case .japanese:
             AppStrings(
+                stayAwake: "スリープ防止タイマー",
+                stayAwakeInactive: "タイマーなし — 通常どおりCaps Lockで操作します。",
+                stayAwakeUntil: "%@までスリープを防止中",
+                durationAmount: "時間",
+                minutes: "分後",
+                hours: "時間後",
+                startDuration: "開始",
+                untilTime: "終了時刻",
+                startUntilTime: "設定",
+                stopStayingAwake: "停止",
+                invalidDuration: "有効な時間を入力してください。",
                 dedicatedCapsLockMode: "大文字固定を防ぐ",
                 dedicatedCapsLockModeDesc: "NonSleepCapLockがオンのときに、入力が大文字になるのを無効化します。Shiftでの大文字入力は維持します。アクセシビリティ権限が必要です。",
                 toggleCapsLock: "Caps Lockを切り替え",
@@ -233,11 +280,23 @@ struct AppStrings {
                 getStarted: "はじめる",
                 tooltipOn: "Caps Lock ON: スリープ抑止中",
                 tooltipOff: "Caps Lock OFF: 通常のスリープ動作",
+                tooltipSchedule: "タイマー作動中: スリープ抑止中",
                 tooltipError: "スリープ設定を更新できませんでした — 再試行中",
                 tooltipDedicatedPermission: "「大文字固定を防ぐ」にはアクセシビリティ権限が必要です — スリープ抑止OFF"
             )
         case .simplifiedChinese:
             AppStrings(
+                stayAwake: "防睡眠定时器",
+                stayAwakeInactive: "未设置定时器 — Caps Lock 正常控制睡眠。",
+                stayAwakeUntil: "将在 %@ 前保持唤醒",
+                durationAmount: "时长",
+                minutes: "分钟后",
+                hours: "小时后",
+                startDuration: "开始",
+                untilTime: "结束时间",
+                startUntilTime: "设置",
+                stopStayingAwake: "停止",
+                invalidDuration: "请输入有效时长。",
                 dedicatedCapsLockMode: "防止输入锁定为大写",
                 dedicatedCapsLockModeDesc: "NonSleepCapLock 开启时，防止输入被锁定为大写。仍可按住 Shift 输入大写字母。需要辅助功能权限。",
                 toggleCapsLock: "切换 Caps Lock",
@@ -271,6 +330,7 @@ struct AppStrings {
                 getStarted: "开始使用",
                 tooltipOn: "Caps Lock 已开启：任务将保持运行",
                 tooltipOff: "Caps Lock 已关闭：正常睡眠",
+                tooltipSchedule: "定时器运行中：任务将保持运行",
                 tooltipError: "NonSleepCapLock 无法更新睡眠设置——正在重试",
                 tooltipDedicatedPermission: "“防止输入锁定为大写”需要辅助功能权限——睡眠防止已关闭"
             )
@@ -279,6 +339,7 @@ struct AppStrings {
 }
 
 private enum PreferenceKey {
+    static let awakeUntil = "AwakeUntil"
     static let dedicatedCapsLockMode = "DedicatedCapsLockMode"
     static let showMenuBarIcon = "ShowMenuBarIcon"
     static let language = "Language"
@@ -332,6 +393,17 @@ enum Preferences {
     static var displaySleepOnLidClose: Bool {
         get { defaults.bool(forKey: PreferenceKey.displaySleepOnLidClose) }
         set { defaults.set(newValue, forKey: PreferenceKey.displaySleepOnLidClose) }
+    }
+
+    static var awakeUntil: Date? {
+        get { defaults.object(forKey: PreferenceKey.awakeUntil) as? Date }
+        set {
+            if let newValue {
+                defaults.set(newValue, forKey: PreferenceKey.awakeUntil)
+            } else {
+                defaults.removeObject(forKey: PreferenceKey.awakeUntil)
+            }
+        }
     }
 
     static var keyboardShortcut: KeyboardShortcut? {

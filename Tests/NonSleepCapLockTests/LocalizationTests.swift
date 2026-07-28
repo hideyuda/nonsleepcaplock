@@ -21,6 +21,15 @@ final class LocalizationTests: XCTestCase {
         for language in AppLanguage.allCases {
             let strings = AppStrings.localized(for: language)
 
+            XCTAssertFalse(strings.stayAwake.isEmpty)
+            XCTAssertFalse(strings.stayAwakeInactive.isEmpty)
+            XCTAssertFalse(strings.stayAwakeUntil.isEmpty)
+            XCTAssertFalse(strings.minutes.isEmpty)
+            XCTAssertFalse(strings.hours.isEmpty)
+            XCTAssertFalse(strings.startDuration.isEmpty)
+            XCTAssertFalse(strings.startUntilTime.isEmpty)
+            XCTAssertFalse(strings.stopStayingAwake.isEmpty)
+            XCTAssertFalse(strings.tooltipSchedule.isEmpty)
             XCTAssertFalse(strings.settingsTitle.isEmpty)
             XCTAssertFalse(strings.dedicatedCapsLockMode.isEmpty)
             XCTAssertFalse(strings.dedicatedCapsLockModeDesc.isEmpty)
