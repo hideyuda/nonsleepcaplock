@@ -67,6 +67,7 @@ The source installer builds `NonSleepCapLock.app` locally, places it in `~/Appli
 
 ## What It Does
 
+- Stay-awake timer: choose a number of minutes or hours, or a clock time, from the app dashboard. The timer persists across app restarts and does not change Caps Lock or typing behavior.
 - Prevent all-caps typing (optional): when NonSleepCapLock is on, Caps Lock no longer forces uppercase input. Shift still types uppercase letters.
 - Caps Lock on: keeps AI agents and other work from being interrupted when the MacBook lid is closed. Remote operation through tools such as Codex Mobile remains possible. The Caps Lock light physically shows the current state.
 - Custom toggle shortcut: turn NonSleepCapLock on or off with another key combination even if Caps Lock is assigned elsewhere. The green Caps Lock light continues to show the current state.
@@ -93,6 +94,8 @@ On first launch, NonSleepCapLock explains how the Caps Lock switch works and let
 - English, Japanese, Simplified Chinese, or Korean
 
 "Turn display off when lid closes" and "Open at login" are enabled by default and do not appear in initial setup. Open NonSleepCapLock again later to change all settings. Advanced Settings also lets you record a global shortcut that toggles NonSleepCapLock through the real Caps Lock state. "Show menu bar icon" remains independent when "Prevent all-caps typing" is enabled. If the icon is hidden, a red dot appears temporarily when an error occurs.
+
+The main Settings dashboard includes a stay-awake timer. Enter a duration in minutes or hours, or select a clock time. A selected time that has already passed is treated as tomorrow. When the timer stops or expires, the current physical Caps Lock state resumes control.
 
 macOS Accessibility permission is required only when "Prevent all-caps typing" is enabled. NonSleepCapLock installs a local Core Graphics event filter that removes only the Caps Lock modifier from keyboard events; it does not store keyboard input or send it anywhere. If permission is missing or the filter stops, NonSleepCapLock fails closed: sleep prevention is turned off, the menu bar dot turns red, and the app retries. When this setting is disabled, Accessibility permission is not required and NonSleepCapLock only checks the local Caps Lock state every 250 milliseconds.
 

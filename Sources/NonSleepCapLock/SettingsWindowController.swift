@@ -24,6 +24,16 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
     private let explainerOffDesc = brandLabel(size: 12, color: Brand.textDim, wraps: true)
 
     private let preferencesHeading = brandLabel(size: 11, weight: .semibold, color: Brand.textFaint)
+    private let awakeScheduleHeading = brandLabel(size: 11, weight: .semibold, color: Brand.textFaint)
+    private let awakeScheduleStatus = brandLabel(size: 13, weight: .semibold, color: Brand.text)
+    private let awakeScheduleError = brandLabel(size: 11, color: .systemRed, wraps: true)
+    private let untilTimeLabel = brandLabel(size: 12, color: Brand.textDim)
+    private let durationAmountField = NSTextField(string: "60")
+    private let durationUnitPopUp = NSPopUpButton(frame: .zero, pullsDown: false)
+    private let durationStartButton = NSButton()
+    private let untilTimePicker = NSDatePicker()
+    private let untilTimeStartButton = NSButton()
+    private let stopAwakeScheduleButton = NSButton()
 
     private let dedicatedCapsLockModeTitle = brandLabel(size: 13, weight: .medium, color: Brand.text)
     private let dedicatedCapsLockModeDesc = brandLabel(size: 12, color: Brand.textDim, wraps: true)
@@ -81,6 +91,7 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
     private let rootStack = NSStackView()
     private let bodyStack = NSStackView()
     private var preferencesCard = NSView()
+    private var awakeScheduleCard = NSView()
     private var systemCard = NSView()
     private var shortcutCard = NSView()
     private var initialPreferencesLayoutConstraints: [NSLayoutConstraint] = []
@@ -88,6 +99,7 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
     private var advancedSettingsLayoutConstraints: [NSLayoutConstraint] = []
 
     private let onDedicatedCapsLockModeChange: (Bool) -> Void
+    private let onAwakeUntilChange: (Date?) -> Void
     private let onShowMenuBarIconChange: (Bool) -> Void
     private let onLanguageChange: (AppLanguage) -> Void
     private let onLaunchAtLoginChange: (Bool) -> Void
@@ -98,6 +110,7 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
     private var page: SettingsPage = .settings
 
     init(
+        onAwakeUntilChange: @escaping (Date?) -> Void,
         onDedicatedCapsLockModeChange: @escaping (Bool) -> Void,
         onShowMenuBarIconChange: @escaping (Bool) -> Void,
         onLanguageChange: @escaping (AppLanguage) -> Void,
@@ -107,6 +120,7 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
         onKeyboardShortcutRecordingChange: @escaping (Bool) -> Void,
         onFinishInitialSetup: @escaping () -> Void
     ) {
+        self.onAwakeUntilChange = onAwakeUntilChange
         self.onDedicatedCapsLockModeChange = onDedicatedCapsLockModeChange
         self.onShowMenuBarIconChange = onShowMenuBarIconChange
         self.onLanguageChange = onLanguageChange
@@ -162,6 +176,21 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
         explainerOnDesc.stringValue = strings.explainerOnDesc
         explainerOffTitle.stringValue = strings.explainerOffTitle
         explainerOffDesc.stringValue = strings.explainerOffDesc
+
+        awakeScheduleHeading.stringValue = strings.stayAwake.uppercased()
+        durationAmountField.placeholderString = strings.durationAmount
+        let selectedDurationUnit = max(durationUnitPopUp.indexOfSelectedItem, 0)
+        durationUnitPopUp.removeAllItems()
+        durationUnitPopUp.addItems(withTitles: [strings.minutes, strings.hours])
+        durationUnitPopUp.selectItem(at: min(selectedDurationUnit, 1))
+        durationStartButton.title = strings.startDuration
+        untilTimeStartButton.title = strings.startUntilTime
+        stopAwakeScheduleButton.title = strings.stopStayingAwake
+        untilTimeLabel.stringValue = strings.untilTime
+        durationAmountField.setAccessibilityLabel(strings.durationAmount)
+        durationUnitPopUp.setAccessibilityLabel(strings.durationAmount)
+        untilTimePicker.setAccessibilityLabel(strings.untilTime)
+        refreshAwakeSchedule(deadline: Preferences.awakeUntil)
 
         let preferencesHeadingText = isInitialSetup
             ? strings.initialPreferencesHeading
@@ -266,6 +295,7 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
 
         buildExplainerCard()
 
+        awakeScheduleCard = buildAwakeScheduleCard()
         preferencesCard = buildPreferencesCard()
         systemCard = buildSystemCard()
         shortcutCard = buildShortcutCard()
@@ -292,6 +322,7 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
             doneButton.widthAnchor.constraint(equalTo: bodyStack.widthAnchor)
         ]
         settingsLayoutConstraints = [
+            awakeScheduleCard.widthAnchor.constraint(equalTo: bodyStack.widthAnchor),
             preferencesCard.widthAnchor.constraint(equalTo: bodyStack.widthAnchor),
             advancedSettingsButton.widthAnchor.constraint(equalTo: bodyStack.widthAnchor),
             doneButton.widthAnchor.constraint(equalTo: bodyStack.widthAnchor)
@@ -335,10 +366,14 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
             NSLayoutConstraint.activate(initialPreferencesLayoutConstraints)
 
         case .settings:
+            bodyStack.addArrangedSubview(awakeScheduleHeading)
+            bodyStack.addArrangedSubview(awakeScheduleCard)
             bodyStack.addArrangedSubview(preferencesHeading)
             bodyStack.addArrangedSubview(preferencesCard)
             bodyStack.addArrangedSubview(advancedSettingsButton)
             bodyStack.addArrangedSubview(doneButton)
+            bodyStack.setCustomSpacing(8, after: awakeScheduleHeading)
+            bodyStack.setCustomSpacing(22, after: awakeScheduleCard)
             bodyStack.setCustomSpacing(8, after: preferencesHeading)
             bodyStack.setCustomSpacing(12, after: preferencesCard)
             bodyStack.setCustomSpacing(20, after: advancedSettingsButton)
@@ -395,6 +430,152 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
             onRow.widthAnchor.constraint(equalTo: inner.widthAnchor),
             offRow.widthAnchor.constraint(equalTo: inner.widthAnchor)
         ])
+    }
+
+    private func buildAwakeScheduleCard() -> NSView {
+        let amountFormatter = NumberFormatter()
+        amountFormatter.numberStyle = .none
+        amountFormatter.minimum = AwakeSchedule.minimumAmount as NSNumber
+        amountFormatter.maximum = AwakeSchedule.maximumMinutes as NSNumber
+        amountFormatter.allowsFloats = false
+        durationAmountField.formatter = amountFormatter
+        durationAmountField.alignment = .right
+        durationAmountField.controlSize = .small
+        durationAmountField.translatesAutoresizingMaskIntoConstraints = false
+
+        durationUnitPopUp.controlSize = .small
+        durationUnitPopUp.translatesAutoresizingMaskIntoConstraints = false
+
+        styleScheduleButton(durationStartButton)
+        styleScheduleButton(untilTimeStartButton)
+        styleScheduleButton(stopAwakeScheduleButton)
+        durationStartButton.target = self
+        durationStartButton.action = #selector(startDurationSchedule)
+        untilTimeStartButton.target = self
+        untilTimeStartButton.action = #selector(startUntilTimeSchedule)
+        stopAwakeScheduleButton.target = self
+        stopAwakeScheduleButton.action = #selector(stopAwakeSchedule)
+
+        untilTimePicker.datePickerStyle = .textFieldAndStepper
+        untilTimePicker.datePickerElements = [.hourMinute]
+        untilTimePicker.dateValue = Date().addingTimeInterval(3_600)
+        untilTimePicker.controlSize = .small
+        untilTimePicker.translatesAutoresizingMaskIntoConstraints = false
+
+        let durationRow = NSStackView(views: [
+            durationAmountField,
+            durationUnitPopUp,
+            durationStartButton
+        ])
+        durationRow.orientation = .horizontal
+        durationRow.alignment = .centerY
+        durationRow.spacing = 8
+        durationRow.translatesAutoresizingMaskIntoConstraints = false
+
+        let untilRow = NSStackView(views: [
+            untilTimeLabel,
+            untilTimePicker,
+            untilTimeStartButton
+        ])
+        untilRow.orientation = .horizontal
+        untilRow.alignment = .centerY
+        untilRow.spacing = 8
+        untilRow.translatesAutoresizingMaskIntoConstraints = false
+
+        awakeScheduleError.isHidden = true
+        stopAwakeScheduleButton.contentTintColor = .systemRed
+
+        let stack = NSStackView(views: [
+            awakeScheduleStatus,
+            durationRow,
+            untilRow,
+            awakeScheduleError,
+            stopAwakeScheduleButton
+        ])
+        stack.orientation = .vertical
+        stack.alignment = .leading
+        stack.spacing = 10
+        stack.detachesHiddenViews = true
+        stack.translatesAutoresizingMaskIntoConstraints = false
+
+        let card = brandCard()
+        card.addSubview(stack)
+        NSLayoutConstraint.activate([
+            stack.leadingAnchor.constraint(equalTo: card.leadingAnchor, constant: 16),
+            stack.trailingAnchor.constraint(equalTo: card.trailingAnchor, constant: -16),
+            stack.topAnchor.constraint(equalTo: card.topAnchor, constant: 16),
+            stack.bottomAnchor.constraint(equalTo: card.bottomAnchor, constant: -16),
+            awakeScheduleStatus.widthAnchor.constraint(equalTo: stack.widthAnchor),
+            durationRow.widthAnchor.constraint(equalTo: stack.widthAnchor),
+            untilRow.widthAnchor.constraint(equalTo: stack.widthAnchor),
+            durationAmountField.widthAnchor.constraint(equalToConstant: 58),
+            durationStartButton.widthAnchor.constraint(equalToConstant: 64),
+            untilTimeStartButton.widthAnchor.constraint(equalToConstant: 64)
+        ])
+        return card
+    }
+
+    private func styleScheduleButton(_ button: NSButton) {
+        button.bezelStyle = .rounded
+        button.controlSize = .small
+        button.font = .systemFont(ofSize: 12, weight: .semibold)
+        button.contentTintColor = Brand.text
+        button.translatesAutoresizingMaskIntoConstraints = false
+    }
+
+    @objc private func startDurationSchedule() {
+        let amount = durationAmountField.integerValue
+        let unit = AwakeDurationUnit(
+            rawValue: max(durationUnitPopUp.indexOfSelectedItem, 0)
+        ) ?? .minutes
+        guard let deadline = AwakeSchedule.deadline(after: amount, unit: unit) else {
+            awakeScheduleError.stringValue = AppStrings.current().invalidDuration
+            awakeScheduleError.isHidden = false
+            resizeToFit()
+            return
+        }
+        awakeScheduleError.isHidden = true
+        onAwakeUntilChange(deadline)
+        refreshAwakeSchedule(deadline: deadline)
+        resizeToFit()
+    }
+
+    @objc private func startUntilTimeSchedule() {
+        guard let deadline = AwakeSchedule.nextDeadline(
+            matching: untilTimePicker.dateValue
+        ) else {
+            return
+        }
+        awakeScheduleError.isHidden = true
+        onAwakeUntilChange(deadline)
+        refreshAwakeSchedule(deadline: deadline)
+        resizeToFit()
+    }
+
+    @objc private func stopAwakeSchedule() {
+        onAwakeUntilChange(nil)
+        refreshAwakeSchedule(deadline: nil)
+        resizeToFit()
+    }
+
+    func refreshAwakeSchedule(deadline: Date?) {
+        let strings = AppStrings.current()
+        if let deadline, deadline > Date() {
+            let formatter = DateFormatter()
+            formatter.locale = Locale(identifier: Preferences.language.rawValue)
+            formatter.dateStyle = Calendar.current.isDateInToday(deadline) ? .none : .short
+            formatter.timeStyle = .short
+            awakeScheduleStatus.stringValue = String(
+                format: strings.stayAwakeUntil,
+                formatter.string(from: deadline)
+            )
+            awakeScheduleStatus.textColor = Brand.led
+            stopAwakeScheduleButton.isHidden = false
+        } else {
+            awakeScheduleStatus.stringValue = strings.stayAwakeInactive
+            awakeScheduleStatus.textColor = Brand.textDim
+            stopAwakeScheduleButton.isHidden = true
+        }
     }
 
     private func buildPreferencesCard() -> NSView {

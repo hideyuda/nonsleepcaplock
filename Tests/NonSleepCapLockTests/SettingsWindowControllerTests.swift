@@ -40,6 +40,8 @@ final class SettingsWindowControllerTests: XCTestCase {
         contentView.layoutSubtreeIfNeeded()
 
         renderedText = Set(visibleDescendants(of: contentView).map(\NSTextField.stringValue))
+        XCTAssertTrue(renderedText.contains(strings.stayAwake.uppercased()))
+        XCTAssertTrue(renderedText.contains(strings.stayAwakeInactive))
         XCTAssertTrue(renderedText.contains(strings.preferencesHeading))
         XCTAssertFalse(renderedText.contains(strings.displaySleepOnLidClose))
         XCTAssertFalse(renderedText.contains(strings.openAtLogin))
@@ -207,10 +209,37 @@ final class SettingsWindowControllerTests: XCTestCase {
         XCTAssertEqual(recordingStates, [true, false])
     }
 
+    func testDurationTimerStartsFromDashboard() throws {
+        let previousLanguage = Preferences.language
+        Preferences.language = .english
+        defer { Preferences.language = previousLanguage }
+
+        _ = NSApplication.shared
+        var selectedDeadline: Date?
+        let before = Date()
+        let controller = makeController(
+            onAwakeUntilChange: { selectedDeadline = $0 }
+        )
+        defer { controller.close() }
+        controller.show(page: .settings)
+
+        let contentView = try XCTUnwrap(controller.window?.contentView)
+        let buttons: [NSButton] = visibleDescendants(of: contentView)
+        let startButton = try XCTUnwrap(
+            buttons.first { $0.title == AppStrings.current().startDuration }
+        )
+        startButton.performClick(nil)
+
+        let deadline = try XCTUnwrap(selectedDeadline)
+        XCTAssertEqual(deadline.timeIntervalSince(before), 3_600, accuracy: 1)
+    }
+
     private func makeController(
+        onAwakeUntilChange: @escaping (Date?) -> Void = { _ in },
         onKeyboardShortcutRecordingChange: @escaping (Bool) -> Void = { _ in }
     ) -> SettingsWindowController {
         SettingsWindowController(
+            onAwakeUntilChange: onAwakeUntilChange,
             onDedicatedCapsLockModeChange: { _ in },
             onShowMenuBarIconChange: { _ in },
             onLanguageChange: { _ in },
